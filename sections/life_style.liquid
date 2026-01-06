@@ -1,0 +1,241 @@
+<style>
+ .lifestyle_bg_image{
+    max-width:100%;
+    width:100%
+}
+.section_life_style {
+    padding-top: 120px;
+}
+.life_style_item {
+    position: relative;
+}
+.heading_absolute {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+}
+.life_style_heading {
+        font-size: 48px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 56px;
+        padding: 0 16px;
+}
+.show_overlay:after {
+    content: "";
+    background: rgba(0, 0, 0, 0.3);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.life_style_slide, .text_slider_item {
+    width: 100%;
+}
+    @media(min-width:769px){
+    .mobile_bg_image{
+     display:none;
+    }
+    }
+    @media(max-width:769px){
+    .desktop_bg_image{
+     display:none;
+    }
+    .life_style_heading {
+        font-size: 28px;
+    line-height: 36px;
+}
+.section_life_style {
+    padding-top: 60px;
+}
+
+    }
+</style>    
+{% assign lifestyle_count = 0 %}
+{% for block in section.blocks %}
+    {% assign lifestyle_count = lifestyle_count | plus: 1 %}
+{% endfor %}
+
+<section class="section_life_style">
+    <div class="page-width-unset">
+      {% if section.settings.slider_design == "slide_move" %}
+        <div class="life_style_row {% if lifestyle_count > 1 and section.settings.show_slider == true %} slide_flickity slide_{{ section.id }}_flickity{% endif %}">
+            {% for block in section.blocks %}
+              <div class="life_style_slide">
+                <div class="life_style_item {% if block.settings.show_overlay == true %}show_overlay{%endif %}">
+                    {%if block.settings.desktop_bg_image != blank %}
+                        <img src="{{ block.settings.desktop_bg_image | image_url }}" class="desktop_bg_image lifestyle_bg_image" width="" height="" alt={{ block.settings.desktop_bg_image.alt }}>
+                    {%endif %}
+                    {%if block.settings.mobile_bg_image != blank %}
+                        <img src="{{ block.settings.mobile_bg_image | image_url }}" class="mobile_bg_image lifestyle_bg_image" width="" height="" alt={{ block.settings.desktop_bg_image.alt }}>
+                    {%else %}
+                        <img src="{{ block.settings.desktop_bg_image | image_url }}" class="mobile_bg_image lifestyle_bg_image" width="" height="" alt={{ block.settings.desktop_bg_image.alt }}>     
+                    {%endif %}
+                    {%if block.settings.heading != blank %}<h4 class="life_style_heading heading_absolute">{{block.settings.heading }}</h4>{%endif %}
+                </div>
+              </div>
+            {%endfor %}
+        </div>
+      {% else %}
+        <div class="life_style_row ">
+            <div class="life_style_item {% if section.settings.show_overlay == true %}show_overlay{%endif %}">
+                {%if section.settings.desktop_bg_image != blank %}
+                    <img src="{{ section.settings.desktop_bg_image | image_url }}" class="desktop_bg_image lifestyle_bg_image" width="" height="" alt={{ section.settings.desktop_bg_image.alt }}>
+                {%endif %}
+                {%if section.settings.mobile_bg_image != blank %}
+                    <img src="{{ section.settings.mobile_bg_image | image_url }}" class="mobile_bg_image lifestyle_bg_image" width="" height="" alt={{ section.settings.desktop_bg_image.alt }}>
+                {%else %}
+                    <img src="{{ section.settings.desktop_bg_image | image_url }}" class="mobile_bg_image lifestyle_bg_image" width="" height="" alt={{ section.settings.desktop_bg_image.alt }}>     
+                {%endif %}
+                <div class="text_slider_main heading_absolute">
+                  <div class="text_slider {% if lifestyle_count > 1 and section.settings.show_slider == true %} slide_flickity slide_{{ section.id }}_flickity{% endif %}">
+                  {% for block in section.blocks %}
+                    <div class="text_slider_item">
+                      {%if block.settings.heading != blank %}<h4 class="life_style_heading ">{{block.settings.heading }}</h4>{%endif %}
+                    </div>
+                  {%endfor %}
+                  </div>
+                </div>
+            </div>
+        </div>
+      {% endif %}    
+    </div>
+</section>
+{% comment %} <script src="https://npmcdn.com/flickity@1.2/dist/flickity.pkgd.min.js"></script> {% endcomment %}
+{% comment %} <link rel="stylesheet" href="https://npmcdn.com/flickity@1.2/dist/flickity.min.css"> {% endcomment %}
+<script>
+document.addEventListener("DOMContentLoaded", (event) => {
+  var elem = document.querySelector('.slide_{{ section.id }}_flickity');
+  var flkty = new Flickity( elem, {
+    cellAlign: 'left',
+    {% if section.settings.enable_autoplay == true %}
+      autoPlay: {{section.settings.autoplay_time}}000,
+    {% else %}  
+      autoPlay: false,
+    {%endif %}
+    contain: true,
+    prevNextButtons: {{section.settings.show_arrow}},
+    pageDots: {{section.settings.show_dot}},
+  });
+});
+</script>  
+{% schema %}
+  {
+  "name": "Life Style",
+  "settings": [
+    
+    {
+      "type": "checkbox",
+      "id": "show_slider",
+      "label": "Show slider",
+      "default":false
+    },
+    {
+      "type": "select",
+      "id": "slider_design",
+      "label": "Slider Design",
+      "options": [
+        {
+          "value": "slide_move",
+          "label": "Slide Move"
+        },
+        {
+          "value": "only_text_move",
+          "label": "Only Text Move"
+        }
+      ],
+      "default": "slide_move"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrow",
+      "label": "Show Arrow",
+      "default":false,
+      "visible_if": "{{section.settings.show_slider == true }}",
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dot",
+      "label": "Show Dot",
+      "default":false,
+      "visible_if": "{{section.settings.show_slider == true }}",
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default":false,
+      "visible_if": "{{section.settings.show_slider == true }}",
+    },
+    {
+      "type": "number",
+      "id": "autoplay_time",
+      "label": "Autoplay Time in second",
+      "default":2,
+      "visible_if": "{{section.settings.show_slider == true }}",
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_bg_image",
+      "label": "Desktop BG Image",
+      "visible_if": "{{section.settings.slider_design == 'only_text_move' }}",
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_bg_image",
+      "label": "Mobile BG Image",
+      "visible_if": "{{section.settings.slider_design == 'only_text_move' }}",
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show Image Overlay",
+      "default":false,
+      "visible_if": "{{section.settings.slider_design == 'only_text_move' }}",
+    },
+  ],
+  "blocks": [
+    {
+      "name": "Slide",
+      "type": "slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "desktop_bg_image",
+          "label": "Desktop BG Image",
+          "visible_if": "{{section.settings.slider_design == 'slide_move' }}",
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_bg_image",
+          "label": "Mobile BG Image",
+          "visible_if": "{{section.settings.slider_design == 'slide_move' }}",
+        },
+        {
+          "type": "checkbox",
+          "id": "show_overlay",
+          "label": "Show Image Overlay",
+          "default":false,
+          "visible_if": "{{section.settings.slider_design == 'slide_move' }}",
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Every step, every adventure."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Life Style"
+    }
+  ]
+}  
+{% endschema %}

@@ -1,0 +1,106 @@
+<style>
+.icon_with_text {
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns:repeat(1, 1fr);
+  gap: 8px;
+  padding: 16px;
+      margin-top: 32px;
+  background-color: #FAFAFA;
+
+}
+
+
+.icon_with_text__block {
+  border-radius: 4px;
+  display: flex;
+  flex-direction:row;
+  gap:8px;
+  background-color: #fff;
+  padding: 12px;
+}
+
+.icon_with_text__block--icon {
+  width: 24px;
+}
+
+
+.icon_with_text__block--icon img {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+}
+
+
+.icon_with_text__block--text p {
+  font-size:14px;
+  line-height:20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+@media(min-width:990px){
+.icon_with_text{
+  grid-template-columns:repeat(3, 1fr);
+}
+
+.icon_with_text__block{
+  gap: 12px;
+  padding: 16px;
+  flex-direction:column;
+}
+
+.icon_with_text__block--text p{
+  font-size: 16px;
+  line-height: 24px;
+}
+}
+
+@media(max-width:769px){
+.icon_with_text {
+      margin-top: 24px;
+}
+}
+</style>
+<div class="icon_with_text" {{ block.shopify_attributes }} >
+  <div class="icon_with_text__block" >
+    {% if block.settings.icon1 != blank %}
+      <div class="icon_with_text__block--icon">
+        {{ block.settings.icon1 | image_url: width: 40 | image_tag: alt: block.settings.text1 }}
+      </div>
+    {% endif %}
+
+    {% if block.settings.text1 != blank %}
+      <div class="icon_with_text__block--text">
+        {{ block.settings.text1 }}
+      </div>
+    {% endif %}
+  </div>
+  <div class="icon_with_text__block" >
+    {% if block.settings.icon2 != blank %}
+      <div class="icon_with_text__block--icon">
+        {{ block.settings.icon2 | image_url: width: 40 | image_tag: alt: block.settings.text2 }}
+      </div>
+    {% endif %}
+
+    {% if block.settings.text2 != blank %}
+      <div class="icon_with_text__block--text">
+        {{ block.settings.text2 }}
+      </div>
+    {% endif %}
+  </div>
+  <div class="icon_with_text__block" >
+    {% if block.settings.icon3 != blank %}
+      <div class="icon_with_text__block--icon">
+        {{ block.settings.icon3 | image_url: width: 40 | image_tag: alt: block.settings.text3 }}
+      </div>
+    {% endif %}
+
+    {% if block.settings.text3 != blank %}
+      <div class="icon_with_text__block--text">
+        {{ block.settings.text3 }}
+      </div>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,297 @@
+<style>
+  .countdown_timer {
+  background-color: #FAFAFA;
+  padding: 12px 15px 12px 12px;
+  border-radius:8px;
+      margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+}
+
+.countdown_timer_wrapper {
+  display: flex;
+  gap: 12px;
+  flex-direction:column;
+  justify-content: space-between;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.countdown_timer__text .text_mobile {
+  display: block;
+}
+
+.countdown_timer__text .text_desktop {
+  {% comment %} display: none; {% endcomment %}
+}
+
+.countdown_timer__text p {
+  color: #141414;
+font-weight: 600;
+font-size: 16px;
+line-height: 24px;
+letter-spacing: 0;
+margin:0;
+}
+
+.countdown_timer__wrapper {
+  display: flex;
+  gap: 8px;
+  justify-content: left;
+      align-items: center;
+}
+
+.countdown_timer__text-wrapper {
+    display: flex;
+    gap: 12px;
+    justify-content: left;
+    align-items: center;
+}
+
+
+
+.countdown_timer__box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #FFFFFF;
+  padding: 12px 4px;
+  border-radius: 5px;
+  width: 64px;
+        height: 64px;
+}
+
+.countdown_timer__time {
+  color: #141414;
+font-weight: 600;
+line-height: 24px;
+  letter-spacing: 0;
+  margin: 0;
+text-align: center;
+
+}
+
+.countdown_timer__label {
+  color: #141414;
+font-weight: 400;
+font-size: 12px;
+line-height: 16px;
+text-align: center;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.countdown_timer__dot {
+  display: block;
+  color: #000;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 35.2px;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.countdown_timer__text .countdown_timer__subtitle{
+  color:#4C4C4C;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+@media (min-width:1024px) {
+  .countdown_timer {
+    padding: 16px;
+  }
+.countdown_timer {
+    margin-top: 32px;
+}
+.countdown_timer_wrapper {
+ flex-direction:row;
+}
+
+.countdown_timer__text-wrapper{
+  justify-content: center;
+}
+.countdown_timer__time {
+font-size: 20px;
+line-height: 28px;
+}
+  .countdown_timer__text .text_mobile {
+    display: none;
+  }
+
+  .countdown_timer__text .text_desktop {
+    {% comment %} display: block; {% endcomment %}
+  }
+
+
+  .countdown_timer__box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 4px;
+    border-radius: 4px;
+  }
+
+  .countdown_timer--cross-icon {
+    display: block;
+  }
+.countdown_timer__text .countdown_timer__subtitle{
+font-size: 14px;
+line-height: 20px;
+}
+
+
+}
+
+@media (max-width:1300px) {
+.countdown_timer__box {
+
+  width: auto;
+        height: auto;
+}
+
+}
+
+@media(max-width:769px){
+    .countdown_timer__box {
+        flex-grow: 1;
+    }
+}
+</style>
+
+{% if block.settings.enable_timer %}
+  <div class="countdown_timer countdown_timer-{{ block.id }}" id="countdown_block_{{ block.id }}" style="display: none;">
+    <div class="countdown_timer_wrapper">
+        <div class="countdown_timer__text-wrapper">
+        <div class="countdown_timer__svg">
+            
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M30 4H20" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 27C8 17.6112 15.6112 10 25 10C29.6944 10 33.9444 11.9028 37.0208 14.9792M37.0208 14.9792C40.0972 18.0556 42 22.3056 42 27C42 36.3888 34.3888 44 25 44H6M37.0208 14.9792L40 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 38H6" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 32H6" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 27L32 20" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </div>
+      <div class="countdown_timer__text">
+        {% if block.settings.text != blank %}
+          <p class="text_desktop">{{ block.settings.text }}</p>
+        {% endif %}
+       <p class="countdown_timer__subtitle">Sales Ends in:</p>
+      </div>
+    </div>
+      <div class="countdown_timer__wrapper" id="countdown_{{ block.id }}">
+        <div class="countdown_timer__box">
+          <span class="countdown_timer__time" id="days_{{ block.id }}">0</span>
+          <span class="countdown_timer__label">Days</span>
+        </div>
+        <span class="countdown_timer__dot"> : </span>
+
+        <div class="countdown_timer__box">
+          <span class="countdown_timer__time" id="hours_{{ block.id }}">00</span>
+          <span class="countdown_timer__label">Hours</span>
+        </div>
+
+        <span class="countdown_timer__dot"> : </span>
+
+        <div class="countdown_timer__box">
+          <span class="countdown_timer__time" id="minutes_{{ block.id }}">00</span>
+          <span class="countdown_timer__label">Minutes</span>
+        </div>
+
+        <span class="countdown_timer__dot"> : </span>
+
+        <div class="countdown_timer__box">
+          <span class="countdown_timer__time" id="seconds_{{ block.id }}">00</span>
+          <span class="countdown_timer__label">Seconds</span>
+        </div>
+      </div>
+
+      <p id="expired_{{ block.id }}" style="display:none;color:red;font-weight:bold;margin-top:0;text-transform:uppercase;">{{ block.settings.text_sale_end }}</p>
+    </div>
+  
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  let dateStr = '{{ block.settings.timer | strip }}';
+  if (dateStr.includes(' ')) dateStr = dateStr.replace(' ', 'T') + ':00';
+
+  const wrapper = document.getElementById('countdown_{{ block.id }}');
+  const expiredEl = document.getElementById('expired_{{ block.id }}');
+  const container = document.querySelector('.countdown_timer-{{ block.id }}');
+  const closeBtn = container?.querySelector('.countdown_timer--cross-icon');
+
+  // ✅ localStorage key (unique per section)
+  const LS_KEY = 'countdown_hidden_{{ block.id }}';
+
+  // ✅ If user already closed it earlier, keep it hidden
+  if (localStorage.getItem(LS_KEY) === '1') {
+    if (container) container.style.display = 'none';
+    return; // stop running timer logic
+  } else {
+    if (container) container.style.display = 'flex';
+  }
+
+  const endDate = new Date(dateStr).getTime();
+
+  const daysEl = document.getElementById('days_{{ block.id }}');
+  const hoursEl = document.getElementById('hours_{{ block.id }}');
+  const minutesEl = document.getElementById('minutes_{{ block.id }}');
+  const secondsEl = document.getElementById('seconds_{{ block.id }}');
+
+  // ✅ Hide + remember on close
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      container.style.display = 'none';
+      localStorage.setItem(LS_KEY, '1');
+    });
+  }
+
+  if (!endDate || isNaN(endDate)) {
+    wrapper.style.display = 'none';
+    expiredEl.style.display = 'block';
+    return;
+  }
+
+  let timerInterval;
+
+  function updateTimer() {
+    const diff = endDate - Date.now();
+
+    if (diff <= 0) {
+      if (timerInterval) clearInterval(timerInterval);
+      wrapper.style.display = 'none';
+      expiredEl.style.display = 'block';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    daysEl.textContent = String(days).padStart(2, '0');
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateTimer();
+  timerInterval = setInterval(updateTimer, 1000);
+});
+</script>
+
+{% endif %}
+

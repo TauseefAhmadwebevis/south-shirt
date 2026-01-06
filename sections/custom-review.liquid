@@ -1,0 +1,521 @@
+{% style %}
+  .custom-review_{{ section.id }}{
+      background-color:{{ section.settings.bg_color }};
+     padding-top:{{ section.settings.top_padding_mobile }}px;
+      padding-bottom:{{ section.settings.bottom_padding_mobile }}px;
+
+    }
+  @media(min-width:769px){
+    .custom-review_{{ section.id }}{
+     
+padding-top:{{ section.settings.top_padding_desktop }}px;
+      padding-bottom:{{ section.settings.bottom_padding_desktop }}px;
+    }
+    }
+{% endstyle %}
+<style>
+ .custom-review{
+        padding-left:48px;
+        padding-right:48px;
+
+    } 
+ 
+   .custom-review .slider--desktop .card-grid {
+     
+      --card-grid-per-row:{{section.settings.columns }};
+    --slider-item-width: calc((91.5vw / var(--card-grid-per-row)) - (var(--card-grid-gap) * (var(--card-grid-per-row) - 1) / var(--card-grid-per-row)));
+  }
+    .custom-review .page--width{
+        width:100%;
+        max-width:1440px;
+        padding:0px;
+        margin:0 auto;
+    }
+    .custom-review__block.card-grid {
+    --card-grid-gap: 24px; 
+}
+    .custom-review__header-main{
+        display:flex;
+        justify-content:space-between;
+        align-items: end;
+        padding:0 0px 20px 0px;
+
+    }
+    .custom-review__header{
+        width:100%;
+        max-width:660px;
+    }
+    .custom-review__header--heading{
+    padding-bottom:16px;
+    }
+    .custom-review__header--heading h2{
+       font-size: 48px;
+       line-height: 56px;
+       font-weight: 600;
+       letter-spacing: 0;
+       margin:0;
+       color:#000;
+
+    }
+   
+    .custom-review__header--description p{
+       font-size: 18px;
+       line-height: 28px;
+       font-weight: 400;
+       letter-spacing: 0;
+       color:#4C4C4C;
+       margin:0;
+    }
+    .custom-review__main{
+      overflow:hidden; 
+      padding: 0 12px;
+    }
+    .custom-review__block{
+        {% comment %} display:flex;
+        gap:24px;  {% endcomment %}
+        padding-top: 20px;
+        padding-bottom: 20px;
+    } 
+    .custom-review__block_item{
+        {% comment %} width:100%;
+        max-width:432px;  {% endcomment %}
+        border-radius:8px;
+        background-color:#fff;
+        box-shadow: 0px 8px 40px 0px #0000000F;
+        padding:24px 24px;
+       
+    }
+    .custom-review__block_item--reviews-icon{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:4px;
+    }
+    .custom-review__block_item--reviews-icon svg{
+        width:24px;
+        display:flex;
+    }
+    .custom-review__block_item--title{
+        padding:12px 0px;
+    }
+    .custom-review__block_item--title h4{
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-align: center;
+        color:#000;
+        margin:0;
+
+    }
+    .custom-review__block_item--text{
+        padding-bottom:24px;
+    }
+    .custom-review__block_item--text p{
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-align: center;
+        margin:0;
+
+    }
+    .custom-review__block_item__customer-verified{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+    }
+    .custom-review__block_item--customer-verify{
+        display:flex;
+        align-items:center;
+        gap:4px;
+    }
+    .custom-review__block_item--customer-verify span svg{
+        width:20px;
+        display:flex;
+    }
+    .custom-review__block_item--customer-verify p{
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        letter-spacing: 0;
+        margin:0;
+
+    }
+    .custom-review__block_item--review-name p{
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        letter-spacing: 0;
+        margin:0;
+
+    }
+       @media only screen and (min-width:1441px){
+     .custom-review .slider--desktop .card-grid {
+     
+      --card-grid-per-row:{{section.settings.columns }};
+    --slider-item-width: calc((74vw / var(--card-grid-per-row)) - (var(--card-grid-gap) * (var(--card-grid-per-row) - 1) / var(--card-grid-per-row)));
+  }
+  }
+     @media(max-width:768px){
+    .custom-review__header{
+      max-width:100%;
+    }
+     .custom-review__header--heading h2{
+       font-size: 28px;
+       line-height: 36px;
+       text-align:center;
+    }
+    .custom-review__header-main{
+      padding:0;
+    }
+   
+    .custom-review__header--description p{
+      font-size: 16px;
+       line-height: 24px;
+       text-align:center;
+    }
+    
+  }
+
+    @media(max-width:1023px){
+        .custom-review .slider--tablet .mobile\:card-grid--1 {
+        --slider-item-width: calc(74vw + 48px);
+    }
+    .custom-review .mobile\:card-grid--1 {
+        --card-grid-per-row: 1;
+    }
+    .custom-review__block_item {
+        width: 100%; 
+        max-width: 100%;
+    }
+    .custom-review{
+        padding-left:16px;
+        padding-right:16px;
+    }
+     .custom-review__main{
+      overflow:hidden;
+        padding: 0 8px; 
+    }
+
+        .custom-review__block{
+          padding-top: 32px;
+          gap: 16px; 
+        padding-bottom: 32px;
+    } 
+
+    .custom-review_{{ section.id }} .indicators {
+        display: flex !important;
+    position: absolute;
+    top: unset;
+    bottom: 50px;
+    justify-content: space-between;
+    width: 100%;
+    right: 0;
+    left: 0;
+    padding: 0 16px;
+    }
+
+
+  }
+
+
+</style>
+{% capture star %}
+   
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.9185 14.32C17.6595 14.571 17.5405 14.934 17.5995 15.29L18.4885 20.21C18.5635 20.627 18.3875 21.049 18.0385 21.29C17.6965 21.54 17.2415 21.57 16.8685 21.37L12.4395 19.06C12.2855 18.978 12.1145 18.934 11.9395 18.929H11.6685C11.5745 18.943 11.4825 18.973 11.3985 19.019L6.96849 21.34C6.74949 21.45 6.50149 21.489 6.25849 21.45C5.66649 21.338 5.27149 20.774 5.36849 20.179L6.25849 15.259C6.31749 14.9 6.19849 14.535 5.93949 14.28L2.32849 10.78C2.02649 10.487 1.92149 10.047 2.05949 9.65C2.19349 9.254 2.53549 8.965 2.94849 8.9L7.91849 8.179C8.29649 8.14 8.62849 7.91 8.79849 7.57L10.9885 3.08C11.0405 2.98 11.1075 2.888 11.1885 2.81L11.2785 2.74C11.3255 2.688 11.3795 2.645 11.4395 2.61L11.5485 2.57L11.7185 2.5H12.1395C12.5155 2.539 12.8465 2.764 13.0195 3.1L15.2385 7.57C15.3985 7.897 15.7095 8.124 16.0685 8.179L21.0385 8.9C21.4585 8.96 21.8095 9.25 21.9485 9.65C22.0795 10.051 21.9665 10.491 21.6585 10.78L17.9185 14.32Z" fill="#FFC401"/>
+</svg>
+
+  {% endcapture %}
+<div class="custom-review custom-review_{{ section.id }}">
+  <div class="page--width">
+    <div class="custom-review__main">
+      <div class="custom-review__header-main">
+        <div class="custom-review__header">
+          {% if section.settings.heading != blank %}
+            <div class="custom-review__header--heading">
+              <h2>{{ section.settings.heading }}</h2>
+            </div>
+          {% endif %}
+          {% if section.settings.description != blank %}
+            <div class="custom-review__header--description">
+              {{ section.settings.description }}
+            </div>
+          {% endif %}
+        </div>
+         {%- if section.settings.carousel_on_desktop -%}
+       <div class="indicators hidden lg:flex gap-2d5">
+  <button class="button button--secondary"
+          type="button"
+          is="previous-button"
+          aria-controls="Slider-{{ section.id }}"
+          aria-label="Previous">
+    <span class="btn-fill" data-fill></span>
+    <span class="btn-text">
+      {%- render 'icon', icon: 'chevron-left' -%}
+    </span>
+  </button>
+
+  <button class="button button--secondary"
+          type="button"
+          is="next-button"
+          aria-controls="Slider-{{ section.id }}"
+          aria-label="Next">
+    <span class="btn-fill" data-fill></span>
+    <span class="btn-text">
+      {%- render 'icon', icon: 'chevron-right' -%}
+    </span>
+  </button>
+</div>
+       
+      {%- endif -%}
+      </div>
+<slider-element id="Slider-{{ section.id }}" class="grid  slider{% if section.settings.carousel_on_desktop %} slider--desktop{% endif %}{% if section.settings.swipe_on_mobile %} slider--tablet{% endif %}" selector=".card-grid>.custom-review__block_item"{% if section.settings.carousel_on_desktop or section.settings.swipe_on_mobile %} tabindex="0"{% endif %} draggable="true">
+      <motion-list class="custom-review__block carousel card-grid card-grid--{{ section.settings.columns }} mobile:card-grid--{{ section.settings.columns_mobile }} grid">
+        {% for block in section.blocks %}
+          <media-element class="custom-review__block_item" aria-controls="Slider-{{ section.id }}">
+            {% if block.settings.title != blank %}
+              <div class="custom-review__block_item--reviews-icon">
+                {% for i in (1..block.settings.star_icon) %}
+                  {{ star }}
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if block.settings.title != blank %}
+              <div class="custom-review__block_item--title">
+                <h4>{{ block.settings.title }}</h4>
+              </div>
+            {% endif %}
+
+            {% if block.settings.text != blank %}
+              <div class="custom-review__block_item--text">
+                {{ block.settings.text }}
+              </div>
+            {% endif %}
+            <div class="custom-review__block_item__customer-verified">
+              {% if block.settings.review_name != blank %}
+                <div class="custom-review__block_item--review-name">
+                  <p>{{ block.settings.review_name }}</p>
+                </div>
+              {% endif %}
+              {% if block.settings.verify != blank %}
+                <div class="custom-review__block_item--customer-verify">
+                  <span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      id="Check-Badge--Streamline-Ultimate"
+                      height="24"
+                      width="24"
+                    >
+                      <path d="m22.72 10.35 -1.84 -1.48a1.09 1.09 0 0 1 -0.4 -1l0.25 -2.34a2.09 2.09 0 0 0 -2.3 -2.31l-2.35 0.25a1.09 1.09 0 0 1 -1 -0.4l-1.45 -1.81a2.16 2.16 0 0 0 -3.26 0L8.89 3.1a1.09 1.09 0 0 1 -1 0.4l-2.32 -0.25a2.09 2.09 0 0 0 -2.3 2.31l0.25 2.34a1.09 1.09 0 0 1 -0.4 1l-1.84 1.45a2.09 2.09 0 0 0 0 3.26l1.84 1.48a1.1 1.1 0 0 1 0.4 1l-0.25 2.35a2.07 2.07 0 0 0 0.6 1.7 2 2 0 0 0 1.7 0.6l2.35 -0.25a1.09 1.09 0 0 1 1 0.4l1.48 1.84a2.09 2.09 0 0 0 3.26 0l1.48 -1.84a1.09 1.09 0 0 1 1 -0.4l2.35 0.25a2 2 0 0 0 1.7 -0.6 2.07 2.07 0 0 0 0.6 -1.7l-0.25 -2.35a1.1 1.1 0 0 1 0.4 -1l1.84 -1.48a2.09 2.09 0 0 0 0 -3.26Zm-10.32 4.7a1.79 1.79 0 0 1 -2.67 0.19L7.29 12.8a1 1 0 1 1 1.42 -1.42L11 13.63l3.91 -5.21a1 1 0 0 1 1.6 1.2Z" fill="#048D2E" stroke-width="1"/>
+                    </svg>
+                  </span>
+                  <p>{{ block.settings.verify }}</p>
+                </div>
+              {% endif %}
+            </div>
+          </media-element>
+        {% endfor %}
+      </motion-list>
+</slider-element>
+    </div>
+  </div>
+</div>
+
+<script>
+const slider = document.querySelector("#Slider-{{ section.id }} motion-list");
+const sliderActual = document.querySelector("#Slider-{{ section.id }}");
+
+let isDown = false;
+let startX = 0;
+let scrollAmount = 0;
+
+slider.addEventListener('mousedown', (e) => {
+  isDown = true;
+  slider.classList.add('dragging');
+  startX = e.pageX;
+  scrollAmount = sliderActual.scrollLeft; // sync with current scroll at drag start
+  e.preventDefault();
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+
+  const delta = e.pageX - startX; 
+  const newScroll = scrollAmount - delta; // absolute scroll
+  sliderActual.scrollToPosition(newScroll, true);
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDown) return;
+  isDown = false;
+  slider.classList.remove('dragging');
+});
+
+</script>
+
+
+{% schema %}
+{
+  "name": "Custom Review",
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.global.settings.columns.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_on_desktop",
+      "label": "t:sections.global.settings.carousel_on_desktop.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.settings.header__mobile.content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.global.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.global.settings.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "1",
+      "label": "t:sections.global.settings.columns_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "label": "t:sections.global.settings.swipe_on_mobile.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "description"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_padding_desktop",
+      "label": "Top Padding Desktop",
+      "default": 120,
+      "min": 0,
+      "max": 200,
+      "unit": "px",
+      "step": 2
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding_desktop",
+      "label": "Bottom Padding Desktop",
+      "default": 120,
+      "min": 0,
+      "max": 200,
+      "unit": "px",
+      "step": 2
+    },
+    {
+      "type": "range",
+      "id": "top_padding_mobile",
+      "label": "Top Padding Mobile",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding_mobile",
+      "label": "Bottom Padding Mobile",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "review_name",
+          "label": "Review Name"
+        },
+        {
+          "type": "text",
+          "id": "verify",
+          "label": "Customer"
+        },
+        {
+          "type": "header",
+          "content": "Star"
+        },
+        {
+          "type": "range",
+          "id": "star_icon",
+          "label": "Star Icon",
+          "default": 5,
+          "min": 0,
+          "max": 5,
+          "step": 1
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Custom Review"
+    }
+  ]
+}
+{% endschema %}

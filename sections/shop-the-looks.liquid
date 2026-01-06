@@ -1,0 +1,436 @@
+<style>
+    .shop-the-looks-{{ section.id }}{
+        padding-top:{{ section.settings.top_padding_desktop }}px;
+        padding-bottom:{{ section.settings.bottom_padding_desktop }}px;
+    }
+    @media(max-width:990px){
+       .shop-the-looks-{{ section.id }}{
+        padding-top:{{ section.settings.top_padding_mobile }}px;
+        padding-bottom:{{ section.settings.bottom_padding_mobile }}px;
+    }
+    }
+
+  .shop-the-looks {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .shop-the-looks .page-width {
+    max-width:1344px;
+    padding: 0;
+  }
+
+  .shop-the-looks__heading {
+    padding-bottom: 32px;
+     padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .shop-the-looks__heading h2 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .shop-the-looks__product-media img {
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+  }
+
+ .shop-the-looks__image {
+    padding: 0 16px;
+
+ }
+
+  .shop-the-looks__image img {
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+  }
+
+  .shop-the-looks__wrapper {
+    display: grid;
+  }
+
+  .shop-the-looks__wrapper {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 16px;
+
+  }
+
+  .shop-the-looks__produts-items {
+    display: flex;
+    gap: 16px;
+    overflow-x: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  .shop-the-looks__wrapper ::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-the-looks__produts-item:last-child {
+    padding-right: 16px;
+    max-width: 269px;
+    flex: 0 0 269px;
+  }
+
+  .shop-the-looks__produts-item:first-child {
+    padding-left: 16px;
+    max-width: 269px;
+    flex: 0 0 269px;
+  }
+
+  .shop-the-looks__produts-item {
+    max-width: 253px;
+    flex: 0 0 253px;
+    width: 100%;
+    scroll-snap-align: start;
+  }
+
+  .shop-the-looks__product-media-wrapper {
+    display: inline-block;
+    position: relative;
+    background-color: #E3E3E3;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .shop-the-looks__produts-rating {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 5.33px;
+    border-radius: 100px;
+    padding: 4px 12px;
+  }
+
+  .shop-the-looks__produts-rating-value p {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .shop-the-looks__product-title {
+    padding: 12px 0 4px;
+
+  }
+
+  .shop-the-looks__product-title h2 {
+    color: #000;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    margin: 0;
+        cursor: pointer;
+  }
+
+  .shop-the-looks__product-price span {
+    color: #4C4C4C;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+   .shop-the-looks__product-price .compare-at-price{
+    font-size: 12px;
+    line-height: 18px;
+    text-decoration:underline;
+  }
+
+  @media only screen and (min-width:990px) {
+    .shop-the-looks {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+
+    .shop-the-looks__image {
+      padding: 0;
+    }
+
+    .shop-the-looks__heading {
+      padding-bottom: 40px;
+       padding-left: 0;
+    padding-right: 0;
+    }
+
+    .shop-the-looks__heading h2 {
+      font-size: 48px;
+      line-height: 56px;
+    }
+
+    .shop-the-looks__wrapper {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .shop-the-looks__produts-items {
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .shop-the-looks__produts-item:last-child {
+      padding-right: 0;
+      max-width: calc(50% - 12px);
+      flex: unset;
+    }
+
+    .shop-the-looks__produts-item:first-child {
+      padding-left: 0;
+      max-width: calc(50% - 12px);
+      flex: unset;
+    }
+
+    .shop-the-looks__produts-item {
+      max-width: calc(50% - 12px);
+      flex: unset;
+    }
+
+
+  }
+</style>
+
+<Section class="shop-the-looks shop-the-looks-{{ section.id }}">
+  <div class="page-width">
+    {% if section.settings.heading != blank %}
+      <div class="shop-the-looks__heading">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+    <div class="shop-the-looks__wrapper">
+      
+      {% if section.settings.layout == 'product' %}
+        <div class="shop-the-looks__image">
+          <img src="{{ section.settings.image | image_url | image_url: width: 1000  }}" alt="{{ section.settings.image.alt }}">
+        </div>
+        <div class="shop-the-looks__produts-items">
+          {% for product in section.settings.product_list %}
+            <div class="shop-the-looks__produts-item">
+              {% if product.featured_image != blank %}
+                <a href="{{ product.url }}" class="shop-the-looks__product-media-wrapper">
+                  {% if section.settings.show_rating == true %}
+                    <div class="shop-the-looks__produts-rating">
+                      <div class="shop-the-looks__produts-rating-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M11.9457 9.54675C11.773 9.71408 11.6937 9.95608 11.733 10.1934L12.3257 13.4734C12.3757 13.7514 12.2584 14.0327 12.0257 14.1934C11.7977 14.3601 11.4944 14.3801 11.2457 14.2467L8.29305 12.7067C8.19038 12.6521 8.07638 12.6227 7.95971 12.6194H7.77905C7.71638 12.6287 7.65505 12.6487 7.59905 12.6794L4.64571 14.2267C4.49971 14.3001 4.33438 14.3261 4.17238 14.3001C3.77771 14.2254 3.51438 13.8494 3.57905 13.4527L4.17238 10.1727C4.21171 9.93341 4.13238 9.69008 3.95971 9.52008L1.55238 7.18675C1.35105 6.99141 1.28105 6.69808 1.37305 6.43341C1.46238 6.16941 1.69038 5.97675 1.96571 5.93341L5.27905 5.45275C5.53105 5.42675 5.75238 5.27341 5.86571 5.04675L7.32571 2.05341C7.36038 1.98675 7.40505 1.92541 7.45905 1.87341L7.51905 1.82675C7.55038 1.79208 7.58638 1.76341 7.62638 1.74008L7.69905 1.71341L7.81238 1.66675H8.09305C8.34371 1.69275 8.56438 1.84275 8.67971 2.06675L10.159 5.04675C10.2657 5.26475 10.473 5.41608 10.7124 5.45275L14.0257 5.93341C14.3057 5.97341 14.5397 6.16675 14.6324 6.43341C14.7197 6.70075 14.6444 6.99408 14.439 7.18675L11.9457 9.54675Z" fill="#FFC600"/>
+                        </svg>
+                      </div>
+                      <div class="shop-the-looks__produts-rating-value">
+                        <p>5.0</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                  <div class="shop-the-looks__product-media">
+                    <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}">
+                  </div>
+                </a>
+              {% endif %}
+              {% if product.title != blank %}
+                <a href="{{ product.title }}" class="shop-the-looks__product-title">
+                  <h2>{{ product.title }}</h2>
+                </a>
+              {% endif %}
+              <div class="shop-the-looks__product-price">
+                {% liquid
+                  assign variant = product.selected_or_first_available_variant
+                %}
+
+                {% if variant %}
+                  {% if variant.compare_at_price and variant.compare_at_price > variant.price %}
+                    <span class="current-price">{{ variant.price | money }}</span>
+                    <s class="compare-at-price">{{ variant.compare_at_price | money }}</s>
+                  {% else %}
+                    <span class="current-price">{{ variant.price | money }}</span>
+                  {% endif %}
+                {% else %}
+                  {% if product.compare_at_price_max and product.compare_at_price_max > product.price %}
+                    <span class="current-price">{{ product.price | money }}</span>
+                    <s class="compare-at-price">{{ product.compare_at_price_max | money }}</s>
+                  {% else %}
+                    <span class="current-price">{{ product.price | money }}</span>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% elsif section.settings.layout == 'collection' %}
+        <div class="shop-the-looks__image">
+          {% if section.settings.image != blank %}
+            <img src="{{ section.settings.image | image_url: width: 1000 }}" alt="{{ section.settings.image.alt }}">
+          {% else %}
+            <img src="{{ section.settings.collection.featured_image | image_url: width: 1000 }}" alt="{{ collection.title }}">
+          {% endif %}
+        </div>
+        <div class="shop-the-looks__produts-items">
+          {% for product in section.settings.collection.products %}
+            <div class="shop-the-looks__produts-item">
+              {% if product.featured_image != blank %}
+              <a href="{{ product.title }}" class="shop-the-looks__product-media-wrapper">
+                {% if section.settings.show_rating == true %}
+                  <div class="shop-the-looks__produts-rating">
+                    <div class="shop-the-looks__produts-rating-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.9457 9.54675C11.773 9.71408 11.6937 9.95608 11.733 10.1934L12.3257 13.4734C12.3757 13.7514 12.2584 14.0327 12.0257 14.1934C11.7977 14.3601 11.4944 14.3801 11.2457 14.2467L8.29305 12.7067C8.19038 12.6521 8.07638 12.6227 7.95971 12.6194H7.77905C7.71638 12.6287 7.65505 12.6487 7.59905 12.6794L4.64571 14.2267C4.49971 14.3001 4.33438 14.3261 4.17238 14.3001C3.77771 14.2254 3.51438 13.8494 3.57905 13.4527L4.17238 10.1727C4.21171 9.93341 4.13238 9.69008 3.95971 9.52008L1.55238 7.18675C1.35105 6.99141 1.28105 6.69808 1.37305 6.43341C1.46238 6.16941 1.69038 5.97675 1.96571 5.93341L5.27905 5.45275C5.53105 5.42675 5.75238 5.27341 5.86571 5.04675L7.32571 2.05341C7.36038 1.98675 7.40505 1.92541 7.45905 1.87341L7.51905 1.82675C7.55038 1.79208 7.58638 1.76341 7.62638 1.74008L7.69905 1.71341L7.81238 1.66675H8.09305C8.34371 1.69275 8.56438 1.84275 8.67971 2.06675L10.159 5.04675C10.2657 5.26475 10.473 5.41608 10.7124 5.45275L14.0257 5.93341C14.3057 5.97341 14.5397 6.16675 14.6324 6.43341C14.7197 6.70075 14.6444 6.99408 14.439 7.18675L11.9457 9.54675Z" fill="#FFC600"/>
+                      </svg>
+                    </div>
+                    <div class="shop-the-looks__produts-rating-value">
+                      <p>5.0</p>
+                    </div>
+                  </div>
+                {% endif %}
+                <div class="shop-the-looks__product-media">
+                  <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}">
+                </div>
+              </a>
+            {% endif %}
+              {% if product.title != blank %}
+                <a href="{{ product.title }}" class="shop-the-looks__product-title">
+                  <h2>{{ product.title }}</h2>
+                </a>
+              {% endif %}
+              <div class="shop-the-looks__product-price">
+                {% liquid
+                  assign variant = product.selected_or_first_available_variant
+                %}
+                {% if variant %}
+                  {% if variant.compare_at_price and variant.compare_at_price > variant.price %}
+                    <span class="current-price">{{ variant.price | money }}</span>
+                    <s class="compare-at-price">{{ variant.compare_at_price | money }}</s>
+                  {% else %}
+                    <span class="current-price">{{ variant.price | money }}</span>
+                  {% endif %}
+                {% else %}
+                  {% if product.compare_at_price_max and product.compare_at_price_max > product.price %}
+                    <span class="current-price">{{ product.price | money }}</span>
+                    <s class="compare-at-price">{{ product.compare_at_price_max | money }}</s>
+                  {% else %}
+                    <span class="current-price">{{ product.price | money }}</span>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</Section>
+
+{% schema %}
+{
+  "name": "Shop The Looks",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Select Layout",
+      "options": [
+        {
+          "value": "product",
+          "label": "Product"
+        },
+        {
+          "value": "collection",
+          "label": "Collection"
+        }
+      ],
+      "default": "product"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Products",
+      "info": "Used only when layout is set to Product."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Used only when layout is set to Collection."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Select a Image"
+    },
+
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_padding_desktop",
+      "label": "Top Padding Desktop",
+      "default": 120,
+      "min": 0,
+      "max": 200,
+      "unit": "px",
+      "step": 2
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding_desktop",
+      "label": "Bottom Padding Desktop",
+      "default": 120,
+      "min": 0,
+      "max": 200,
+      "unit": "px",
+      "step": 2
+    },
+    {
+      "type": "range",
+      "id": "top_padding_mobile",
+      "label": "Top Padding Mobile",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding_mobile",
+      "label": "Bottom Padding Mobile",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop The Looks"
+    }
+  ]
+}
+{% endschema %}

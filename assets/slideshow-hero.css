@@ -1,0 +1,114 @@
+.slideshow-button {
+	gap: 8px;
+	display: flex;
+}
+
+.slideshow-button .button {
+	font-size: 14px;
+  line-height: 20px;
+  padding: 10px 40px;
+  max-width: 109px;
+	min-width: 109px;
+}
+
+.slideshow--hero .slideshow-dots .icon {
+	height: 36px;
+	width: 36px;
+	stroke-width: 1px;
+}
+
+.slideshow--hero .slideshow-hero__heading {
+  letter-spacing: 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+}
+
+.slideshow--hero .flickity-page-dot.is-selected:before,
+.slideshow--hero .flickity-page-dot[aria-current=true]:before,
+.slideshow--hero .flickity-page-dot:before {
+	width: 12px;
+	height: 12px;
+}
+
+.slideshow--hero .flickity-page-dot.is-selected:before,
+.slideshow--hero .flickity-page-dot[aria-current=true]:before {
+  background: rgb(var(--color-foreground));
+}
+
+.slideshow--hero .flickity-page-dot:before {
+  background-color: transparent;
+  box-shadow: 0 0 0 1px rgb(var(--color-foreground));
+}
+
+.slideshow--hero.page-width {
+    padding: 0 16px;
+}
+
+.slideshow--hero .slideshow-word {
+		gap: 20px;
+}
+
+.slideshow--hero .flickity-page-dots {
+    margin-top: 40px;
+}
+
+.slideshow--hero .slideshow-content {
+		padding: 16px 0;
+}
+
+.slideshow--hero .slideshow-dots {
+    justify-content: center;
+}
+
+@media (min-width: 1024px) {
+	.slideshow--hero .slideshow-hero__heading {
+		font-size: 60px;
+		line-height: 68px;
+	}
+}
+
+@media (min-width: 768px) {
+	.slideshow-button {
+		gap: 16px;
+  }
+
+	.slideshow-button .button {
+        font-size: 18px;
+		line-height: 28px;
+		letter-spacing: 0px;
+		padding: 16px 40px;
+		min-width: auto;
+		max-width: none;
+		box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  }
+
+	.slideshow--hero.page-width {
+    padding: 0 48px;
+  }
+
+	.slideshow-dots .flickity-page-dots,
+	.slideshow-dots button:not(.flickity-page-dot) {
+    margin-top: 24px;
+  }
+
+	.slideshow--hero .slideshow-content {
+		padding: 24px 0;
+	}
+
+	.slideshow--hero .slideshow-dots {
+    justify-content: space-between;
+	align-items: center;
+	}
+}
+
+@media (max-width: 374px) {
+	.slideshow-button {
+		flex-wrap: wrap;
+	}
+	.slideshow-button .button {
+    padding: 10px;
+    max-width: 90px;
+    min-width: 90px;
+}
+}

@@ -1,0 +1,221 @@
+{{  'image-with-product-overlay.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .iwp-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media(max-width: 767px) {
+    .iwp-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobie }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="iwp-{{ section.id }}">
+  <div class="iwp">
+    <div class="iwp__item">
+      <picture class="iwp__media">
+     
+        {% if section.settings.image_1_mobile != blank %}
+            <source
+              media="(max-width: 767px)"
+              srcset="{{ section.settings.image_1_mobile | image_url: width: '400x' }} 400w, {{ section.settings.image_1_mobile | image_url: width: '600x' }} 600w, {{ section.settings.image_1_mobile | image_url: width: '800x' }} 800w, {{ section.settings.image_1_mobile | image_url: width: '1000x' }} 1000w"
+              width="{{ section.settings.image_1_mobile.width }}"
+              height="{{ section.settings.image_1_mobile.height }}"
+            >
+        {% endif %}
+        {% if section.settings.image_1_desktop != blank %}
+          {%- assign sizes = '(max-width: 767px) 100vw, 50vw' -%}
+            {{- section.settings.image_1_desktop | image_url: width: section.settings.image_1_desktop.width | image_tag: loading: 'lazy', sizes: sizes, widths: '300,400,500,600,700,800,900,1000,1200,1400,1600', is: 'lazy-image' -}}
+        {% endif %}
+      </picture>
+      {% if section.settings.product_1 != blank %}
+        <div class="iwp__card">
+                     {% if section.settings.show_rating_1 == true %}
+                  <div class="iwp__produts-rating">
+                    <div class="iwp__produts-rating-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.9457 9.54675C11.773 9.71408 11.6937 9.95608 11.733 10.1934L12.3257 13.4734C12.3757 13.7514 12.2584 14.0327 12.0257 14.1934C11.7977 14.3601 11.4944 14.3801 11.2457 14.2467L8.29305 12.7067C8.19038 12.6521 8.07638 12.6227 7.95971 12.6194H7.77905C7.71638 12.6287 7.65505 12.6487 7.59905 12.6794L4.64571 14.2267C4.49971 14.3001 4.33438 14.3261 4.17238 14.3001C3.77771 14.2254 3.51438 13.8494 3.57905 13.4527L4.17238 10.1727C4.21171 9.93341 4.13238 9.69008 3.95971 9.52008L1.55238 7.18675C1.35105 6.99141 1.28105 6.69808 1.37305 6.43341C1.46238 6.16941 1.69038 5.97675 1.96571 5.93341L5.27905 5.45275C5.53105 5.42675 5.75238 5.27341 5.86571 5.04675L7.32571 2.05341C7.36038 1.98675 7.40505 1.92541 7.45905 1.87341L7.51905 1.82675C7.55038 1.79208 7.58638 1.76341 7.62638 1.74008L7.69905 1.71341L7.81238 1.66675H8.09305C8.34371 1.69275 8.56438 1.84275 8.67971 2.06675L10.159 5.04675C10.2657 5.26475 10.473 5.41608 10.7124 5.45275L14.0257 5.93341C14.3057 5.97341 14.5397 6.16675 14.6324 6.43341C14.7197 6.70075 14.6444 6.99408 14.439 7.18675L11.9457 9.54675Z" fill="#FFC600"/>
+                      </svg>
+                    </div>
+                    <div class="iwp__produts-rating-value">
+                      <p>4.9</p>
+                    </div>
+                  </div>
+                {% endif %}
+            {%- render 'product-card',
+                product: section.settings.product_1,
+                product_id: product.id,
+                section_id: section.id,
+                block_id: block.id,
+                lazy_load: false,
+                image_ratio: settings.product_image_ratio,
+                image_fill: settings.product_image_fill,
+                show_secondary_image: settings.product_secondary_image,
+                show_vendor: settings.product_vendor,
+                show_rating: settings.product_rating,
+                show_color_swatches: settings.product_color_swatches,
+                show_countdown: settings.product_countdown,
+                show_quick_add: settings.product_quick_add,
+                show_quick_view: settings.product_quick_view,
+                vertical_badges: settings.product_vertical_badges,
+                show_sold_out: settings.product_sold_out,
+                show_save_amount: settings.product_save_amount,
+                save_type: settings.product_save_type,
+                show_icon_list: settings.product_icon_list
+            -%}
+        </div>
+      {% endif %}   
+    </div>
+
+    <div class="iwp__item">
+      <picture class="iwp__media">
+       
+        {% if section.settings.image_2_mobile != blank %}
+            <source
+              media="(max-width: 767px)"
+              srcset="{{ section.settings.image_2_mobile | image_url: width: '400x' }} 400w, {{ section.settings.image_2_mobile | image_url: width: '600x' }} 600w, {{ section.settings.image_2_mobile | image_url: width: '800x' }} 800w, {{ section.settings.image_2_mobile | image_url: width: '1000x' }} 1000w"
+              width="{{ section.settings.image_2_mobile.width }}"
+              height="{{ section.settings.image_2_mobile.height }}"
+            >
+        {% endif %}
+        {% if section.settings.image_2_desktop != blank %}
+          {%- assign sizes = '(max-width: 767px) 100vw, 50vw' -%}
+            {{- section.settings.image_2_desktop | image_url: width: section.settings.image_2_desktop.width | image_tag: loading: 'lazy', sizes: sizes, widths: '300,400,500,600,700,800,900,1000,1200,1400,1600', is: 'lazy-image' -}}
+        {% endif %}
+      </picture>
+      {% if section.settings.product_2 != blank %}
+        <div class="iwp__card">
+                   {% if section.settings.show_rating_2 == true %}
+                  <div class="iwp__produts-rating">
+                    <div class="iwp__produts-rating-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.9457 9.54675C11.773 9.71408 11.6937 9.95608 11.733 10.1934L12.3257 13.4734C12.3757 13.7514 12.2584 14.0327 12.0257 14.1934C11.7977 14.3601 11.4944 14.3801 11.2457 14.2467L8.29305 12.7067C8.19038 12.6521 8.07638 12.6227 7.95971 12.6194H7.77905C7.71638 12.6287 7.65505 12.6487 7.59905 12.6794L4.64571 14.2267C4.49971 14.3001 4.33438 14.3261 4.17238 14.3001C3.77771 14.2254 3.51438 13.8494 3.57905 13.4527L4.17238 10.1727C4.21171 9.93341 4.13238 9.69008 3.95971 9.52008L1.55238 7.18675C1.35105 6.99141 1.28105 6.69808 1.37305 6.43341C1.46238 6.16941 1.69038 5.97675 1.96571 5.93341L5.27905 5.45275C5.53105 5.42675 5.75238 5.27341 5.86571 5.04675L7.32571 2.05341C7.36038 1.98675 7.40505 1.92541 7.45905 1.87341L7.51905 1.82675C7.55038 1.79208 7.58638 1.76341 7.62638 1.74008L7.69905 1.71341L7.81238 1.66675H8.09305C8.34371 1.69275 8.56438 1.84275 8.67971 2.06675L10.159 5.04675C10.2657 5.26475 10.473 5.41608 10.7124 5.45275L14.0257 5.93341C14.3057 5.97341 14.5397 6.16675 14.6324 6.43341C14.7197 6.70075 14.6444 6.99408 14.439 7.18675L11.9457 9.54675Z" fill="#FFC600"/>
+                      </svg>
+                    </div>
+                    <div class="iwp__produts-rating-value">
+                      <p>4.9</p>
+                    </div>
+                  </div>
+                {% endif %}
+             {% assign product = section.settings.product_2 %}
+            {%- render 'product-card',
+                product: product,
+                product_id: product.id,
+                section_id: section.id,
+                block_id: section.id,
+                lazy_load: false,
+                image_ratio: settings.product_image_ratio,
+                image_fill: settings.product_image_fill,
+                show_secondary_image: settings.product_secondary_image,
+                show_vendor: settings.product_vendor,
+                show_rating: settings.product_rating,
+                show_color_swatches: settings.product_color_swatches,
+                show_countdown: settings.product_countdown,
+                show_quick_add: settings.product_quick_add,
+                show_quick_view: settings.product_quick_view,
+                vertical_badges: settings.product_vertical_badges,
+                show_sold_out: settings.product_sold_out,
+                show_save_amount: settings.product_save_amount,
+                save_type: settings.product_save_type,
+                show_icon_list: settings.product_icon_list
+            -%}
+        </div>
+      {% endif %}  
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Images Product Overlay",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1_desktop",
+      "label": "Image 1 Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1_mobile",
+      "label": "Image 1 Mobile"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating_1",
+      "label": "Show Rating",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2_desktop",
+      "label": "Image 2 Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2_mobile",
+      "label": "Image 2 Mobile"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating_2",
+      "label": "Show Rating",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top Mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom Mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Images Product Overlay"
+    }
+  ]
+}
+{% endschema %}

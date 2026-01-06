@@ -1,0 +1,116 @@
+{% style %}
+    .display-block {
+        display: block;
+    }
+    button.button--primary.button--small.button_recommend {
+    padding: 10px 24px;
+    font-size: 16px;
+    line-height: 24px;
+}
+button.button--primary.button--small.button_recommend:focus-visible {
+    outline: none;
+}
+.product-upsell product-complementary{
+  border: 1px solid #e5e5e5;
+  border-radius:8px;
+  padding:12px;
+}
+ .complementary-products.product-upsell .horizontal-products{
+margin-inline:0 !important;
+}
+.complementary-products.product-upsell .horizontal-products.flickity .horizontal-product{
+  padding-inline:0 !important;
+}
+.product-upsell .recommend__title{
+     border-block-end: none; 
+    padding-block-end: 0;
+}
+.product-upsells__content{
+  padding-bottom:16px;
+}
+
+ .product-upsells .horizontal-product__title{
+    font-size:14px;
+  }
+@media (min-width:1023px){
+  .product-upsell product-complementary{
+  padding:10px 12px;
+  }
+  .product-upsells .horizontal-product__title{
+    font-size:16px;
+  }
+}
+
+{% endstyle %}
+{%- liquid
+  assign active_rule = null
+%}
+
+{%- for rule in shop.metaobjects.upsell_rule.values -%}
+  {% if product.collections contains rule.parent_collection.value %}
+    {% assign active_rule = rule %}
+    {% break %}
+  {% endif %}
+{%- endfor -%}
+
+{% if active_rule %}
+  {% assign product_count = 0 %}
+
+  <product-recommendations class="display-block complementary-products flex flex-col gap-5 product-upsell">
+    <div class="flex justify-between gap-4 items-center product-upsells__content">
+      <p class="recommend__title font-medium text-lg grow">{{ heading }}</p>
+      {% comment %} Navigation only if more than 1 product {% endcomment %}
+      {% for upsell_collection in active_rule.upsell_collections.value %}
+        {% for product in upsell_collection.products %}
+          {% if product.available %}
+            {% assign product_count = product_count | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+      {% if product_count > 0 %}
+        <div class="indicators indicators--small flex gap-2">
+          <button class="button button--secondary" type="button" aria-label="Previous" disabled data-prev-button>
+            <span class="btn-fill" data-fill></span>
+            <span class="btn-text">
+              {% render 'icon', icon: 'chevron-left', size: 'sm', class: 'transform' %}
+            </span>
+          </button>
+          <button class="button button--secondary" type="button" aria-label="Next" data-next-button>
+            <span class="btn-fill" data-fill></span>
+            <span class="btn-text">
+              {% render 'icon', icon: 'chevron-right', size: 'sm', class: 'transform' %}
+            </span>
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    <product-complementary class="horizontal-products product-upsells block{% if product_count > 0 %} flickity{% endif %}">
+      {% for upsell_collection in active_rule.upsell_collections.value %}
+        {% for product in upsell_collection.products limit: limit %}
+          {% if product.available %}
+            {% assign accessibility = true %}
+            {% if product_count > 0 %}
+              {% unless forloop.first %}
+                {% assign accessibility = false %}
+              {% endunless %}
+            {% endif %}
+            {% render 'product-card-horizontal', 
+               product: product, 
+               product_id: product.id, 
+               section_id: section.id, 
+               image_ratio: image_ratio, 
+               image_fill: image_fill, 
+               show_vendor: show_vendor, 
+               show_price: show_price, 
+               show_quick_add: settings.product_quick_add,
+               show_quick_view: settings.product_quick_view,
+               accessibility: accessibility 
+            %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </product-complementary>
+    
+  </product-recommendations>
+{% endif %}

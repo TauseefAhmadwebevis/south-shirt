@@ -1,0 +1,198 @@
+
+<style>
+.product-highlights {
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background-color: #fff;
+  margin: 0;
+
+}
+
+.product-highlights--heading {
+  padding-bottom: 12px;
+      padding-top:24px;
+  margin: 0;
+}
+
+.product-highlights--heading h4 {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #000;
+  margin: 0;
+
+}
+
+.product-highlights__block {
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #FAFAFA;
+  padding: 12px;
+}
+
+.product-highlights__block--icon {
+  width: 44px;
+}
+
+.product-highlights__block--icon img {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+}
+
+.product-highlights__block--title {
+  padding-bottom: 4px;
+}
+
+.product-highlights__block--title h4 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #000;
+  margin: 0;
+}
+
+.product-highlights__block--text p {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #4C4C4C;
+
+  margin: 0;
+}
+  @media(min-width:990px){
+ 
+  .product-highlights--heading{
+      padding-bottom:16px;
+      padding-top:32px;
+  }
+  .product-highlights--heading h4{
+    font-size: 16px;
+    line-height: 24px;
+
+  }
+  .product-highlights__block {
+    flex-direction:row;
+    padding: 16px;
+  }
+  .product-highlights {
+    gap: 12px;
+  }
+  .product-highlights__block--title h4{
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .product-highlights__block--icon {
+    width: 48px;
+  }
+  }
+</style>
+{% if block.settings.heading != blank %}
+  <div class="product-highlights--heading">
+    <h4>{{ block.settings.heading }}</h4>
+  </div>
+{% endif %}
+<div class="product-highlights">
+  <div class="product-highlights__block">
+    {% if block.settings.icon1 != blank %}
+      <div class="product-highlights__block--icon">
+        {{ block.settings.icon1 | image_url: width: 80 | image_tag: alt: block.settings.icon1 }}
+      </div>
+    {% endif %}
+    <div class="product-highlights__block_content">
+      {% if block.settings.title_1 != blank %}
+        <div class="product-highlights__block--title">
+          <h4>{{ block.settings.title_1 }}</h4>
+        </div>
+      {% endif %}
+      {% if block.settings.text1 != blank %}
+        <div class="product-highlights__block--text">
+          {{ block.settings.text1 }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="product-highlights__block">
+    {% if block.settings.icon2 != blank %}
+      <div class="product-highlights__block--icon">
+        {{ block.settings.icon2 | image_url: width: 80 | image_tag: alt: block.settings.icon2 }}
+      </div>
+    {% endif %}
+    <div class="product-highlights__block_content">
+      {% if block.settings.title_2 != blank %}
+        <div class="product-highlights__block--title">
+          <h4>{{ block.settings.title_2 }}</h4>
+        </div>
+      {% endif %}
+      {% if block.settings.text2 != blank %}
+        <div class="product-highlights__block--text">
+          {{ block.settings.text2 }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="product-highlights__block">
+    {% if block.settings.icon3 != blank %}
+      <div class="product-highlights__block--icon">
+        {{ block.settings.icon3 | image_url: width: 80 | image_tag: alt: block.settings.icon3 }}
+      </div>
+    {% endif %}
+    <div class="product-highlights__block_content">
+      {% if block.settings.title_3 != blank %}
+        <div class="product-highlights__block--title">
+          <h4>{{ block.settings.title_3 }}</h4>
+        </div>
+      {% endif %}
+      {% if block.settings.text3 != blank %}
+        <div class="product-highlights__block--text">
+          {{ block.settings.text3 }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="product-highlights__block">
+    {% if block.settings.icon4 != blank %}
+      <div class="product-highlights__block--icon">
+        {{ block.settings.icon4 | image_url: width: 80 | image_tag: alt: block.settings.icon4 }}
+      </div>
+    {% endif %}
+    <div class="product-highlights__block_content">
+      {% if block.settings.title_4 != blank %}
+        <div class="product-highlights__block--title">
+          <h4>{{ block.settings.title_4 }}</h4>
+        </div>
+      {% endif %}
+      {% if block.settings.text4 != blank %}
+        <div class="product-highlights__block--text">
+          {{ block.settings.text4 }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="product-highlights__block">
+    {% if block.settings.icon5 != blank %}
+      <div class="product-highlights__block--icon">
+        {{ block.settings.icon5 | image_url: width: 80 | image_tag: alt: block.settings.icon5 }}
+      </div>
+    {% endif %}
+    <div class="product-highlights__block_content">
+      {% if block.settings.title_5 != blank %}
+        <div class="product-highlights__block--title">
+          <h4>{{ block.settings.title_5 }}</h4>
+        </div>
+      {% endif %}
+      {% if block.settings.text5 != blank %}
+        <div class="product-highlights__block--text">
+        {{ block.settings.text5 }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,483 @@
+<style>
+  .product-feature-{{ section.id }}{
+    background-color:{{ section.settings.background-color }};
+    padding-top:{{ section.settings.padding_top_mobile }}px;
+    padding-bottom:{{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  .product-feature-{{ section.id }} .product-feature__heading h2{
+  color:{{ section.settings.heading_color }};
+  }
+
+  .product-feature-{{ section.id }} .product-feature__description p{
+  color:{{ section.settings.description_color }};
+  }
+
+  .product-feature-{{ section.id }} .product-feature__bottom_content p{
+  color:{{ section.settings.text_color }};
+  }
+
+  @media only screen and (min-width:990px){
+    .product-feature-{{ section.id }}{
+      padding-top:{{ section.settings.padding_top_desktop }}px;
+      padding-bottom:{{ section.settings.padding_bottom_desktop }}px;
+    }
+
+  }
+
+  .product-feature .page-width {
+    max-width: 1440px;
+    padding: 0 16px;
+  }
+
+  .product-feature__wrapper {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, -10.1rem + 19.5556vw, 7.5rem);
+  }
+
+  .product-feature__wrapper.row {
+    flex-direction: column-reverse;
+  }
+
+  .product-feature__wrapper.row-revsrse {
+    flex-direction: column-reverse;
+  }
+
+  .product-feature__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .product-feature__content_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .product-feature__heading h2 {
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 36px;
+    margin: 0;
+  }
+
+  .product-feature__description p {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .product-feature__items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .performance-product-feature .product-feature__items {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .product-feature__item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .product-feature__icon {
+    display: flex;
+  }
+
+  .product-feature__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .performance-product-feature  .product-feature__icon svg {
+    width: 6px;
+    height: 6px;
+  }
+
+  .product-feature__text p {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .product-feature__text p strong{
+    font-weight: 600;
+  }
+
+  .product-feature__bottom_content {
+    background-color: #FAFAFA;
+    border-left: 4px solid #2AA5DE;
+    padding: 20px;
+  }
+
+  .product-feature__bottom_content p {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .product-feature__image {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .product-feature__image img {
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+  }
+
+  @media only screen and (min-width:990px) {
+
+    .product-feature .page-width {
+      padding: 0 48px;
+    }
+
+    .product-feature__wrapper.row {
+      flex-direction: row;
+    }
+
+    .product-feature__wrapper.row-revsrse {
+      flex-direction: row-reverse;
+    }
+
+    .product-feature__content {
+      gap: 20px;
+      max-width: 50%;
+    }
+
+    .product-feature__content_wrapper {
+      gap: 16px;
+    }
+
+    .product-feature__heading h2 {
+      font-size: 32px;
+      line-height: 40px;
+    }
+
+    .product-feature__description p {
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.3px;
+    }
+
+    .performance-product-feature .product-feature__description p {
+      letter-spacing: 0;
+    }
+
+    .product-feature__items {
+      gap: 20px;
+    }
+
+    .product-product-feature .product-feature__items {
+      gap: 12px;
+    }
+
+    .product-feature__icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .performance-product-feature .product-feature__icon svg {
+      width: 6px;
+      height: 6px;
+    }
+
+    .product-feature__text p {
+      font-size: 13px;
+      line-height: 22px;
+    }
+
+    .product-feature__bottom_content p {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .product-feature__image {
+      max-width: 50%;
+      width: 100%;
+    }
+
+  }
+
+  @media only screen and (min-width:1300px) {
+
+    .product-feature__content {
+      gap: 40px;
+    }
+
+    .product-feature__heading h2 {
+      font-size: 48px;
+      line-height: 56px;
+    }
+
+    .product-feature__description p {
+      font-size: 18px;
+      line-height: 28px;
+    }
+
+     .product-feature__text p {
+      font-size: 18px;
+      line-height: 28px;
+    }
+
+     .product-feature__bottom_content p {
+      font-size: 18px;
+      line-height: 28px;
+    }
+
+  }
+</style>
+
+<section class="product-feature  product-feature-{{ section.id }} {{ section.settings.custom-class }}">
+  <div class="page-width">
+    <div class="product-feature__wrapper {% if section.settings.layout == 'row' %}row {% else section.settings.layout == 'row-revsrse' %}row-revsrse{% endif %}">
+      <div class="product-feature__content">
+        <div class="product-feature__content_wrapper">
+          {% if section.settings.heading != blank %}
+            <div class="product-feature__heading">
+              <h2>{{ section.settings.heading }}</h2>
+            </div>
+          {% endif %}
+          {% if section.settings.description != blank %}
+            <div class="product-feature__description">
+              {{ section.settings.description }}
+            </div>
+          {% endif %}
+        </div>
+        {% if section.blocks.size > 0 %}
+          <div class="product-feature__items">
+            {% for block in section.blocks %}
+              {% if block.settings.text != blank %}
+                <div class="product-feature__item">
+                  <div class="product-feature__icon">
+                    {% if block.settings.select_icon == 'check' %}
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4.95837 15.75L10.2084 21L23.0417 7" stroke="#2AA5DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    {% else %}
+                      <svg
+                        width="16px"
+                        height="16px"
+                        viewBox="0 0 16 16"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        aria-hidden="true"
+                        role="img"
+                        class="iconify iconify--emojione-monotone"
+                        preserveAspectRatio="xMidYMid meet"
+                        fill="#000000"
+                      >
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"/><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/><g id="SVGRepo_iconCarrier"><path cx="32" cy="32" r="30" fill="#000000" d="M15.5 8A7.5 7.5 0 0 1 8 15.5 7.5 7.5 0 0 1 0.5 8a7.5 7.5 0 0 1 15 0"/></g>
+                      </svg>
+                    {% endif %}
+                  </div>
+                  <div class="product-feature__text">
+                    <p style="color:{{ block.settings.text_color }};">{{ block.settings.text | replace: '<p>', '' | replace: '</p>','' }}</p>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <div class="product-feature__bottom_content">
+            <p>{{ section.settings.text }}</p>
+          </div>
+        {% endif %}
+      </div>
+      {% if section.settings.image != blank %}
+        <div class="product-feature__image">
+          <img src="{{ section.settings.image | image_url: width: 1000 }}" alt="{{ section.settings.image.alt }}">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Feature",
+  "class": "section-product-feature",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Select Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row"
+        },
+        {
+          "value": "row-reverse",
+          "label": "Row Reverse"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Select a Image"
+    },
+    {
+      "type": "header",
+      "content": "Custom Class"
+    },
+    {
+      "type": "text",
+      "id": "custom-class",
+      "label": "Class"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background-color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "header",
+      "content": "Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 120,
+      "unit": "px",
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 120,
+      "unit": "px",
+      "label": "Padding Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60,
+      "unit": "px",
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60,
+      "unit": "px",
+      "label": "Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "select_icon",
+          "label": "Select Icon",
+          "options": [
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "dot",
+              "label": "Dot"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Feature"
+    }
+  ]
+}
+{% endschema %}
