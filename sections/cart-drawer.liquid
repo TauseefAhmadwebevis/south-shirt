@@ -490,7 +490,9 @@
                     show_price: section.settings.show_cart_recommendations_price,
                     recommendations_products: section.settings.cart_recommendations_products,
                   -%} {% endcomment %}
-                  {%- render 'product-complementary-cart',
+
+                  {% render 'cart-upsells' %} 
+                  {% comment %} {%- render 'product-complementary-cart',
                     section_id: section.id,
                     product_id: first_product_id,
                     item: item,
@@ -501,7 +503,7 @@
                     show_vendor: section.settings.show_cart_recommendations_vendor,
                     show_price: section.settings.show_cart_recommendations_price,
                     recommendations_products: section.settings.cart_recommendations_products,
-                  -%}
+                  -%} {% endcomment %}
                 {%- endif -%}
               {%- endif -%}
             </div>

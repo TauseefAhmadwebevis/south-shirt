@@ -77,7 +77,7 @@
           assign collection = block.settings.collection
           assign products = block.settings.products | default: collection.products
         -%}
-        <div id="TabPanel-{{ block.id }}" role="tabpanel"{% unless forloop.first %} hidden{% endunless %} {% unless forloop.first %}style="transform: translateY(2rem); opacity: 0;"{% endunless %}>
+        <div id="TabPanel-{{ block.id }}" role="tabpanel"{% unless forloop.first %} hidden{% endunless %} >
           <div id="TabPanelContent-{{ block.id }}">
             {%- if section_rendering_api or forloop.first -%}
               <slider-element id="Slider-{{ block.id }}" class="grid slider{% if section.settings.carousel_on_desktop %} slider--desktop{% endif %}{% if section.settings.swipe_on_mobile %} slider--tablet{% endif %}" selector=".card-grid>.card"{% if section.settings.carousel_on_desktop or section.settings.swipe_on_mobile %} tabindex="0"{% endif %}>
@@ -108,7 +108,7 @@
                     {%- for i in (1..section.settings.product_limit) -%}
                       {%- capture placeholder -%}product-{% cycle '1', '2', '3', '4', '5', '6' %}{%- endcapture -%}
                       {%- render 'product-card-placeholder',
-                        placeholder: placeholder,
+                        placeholder: placeholder
                         image_ratio: settings.product_image_ratio,
                         show_vendor: settings.product_vendor
                       -%}
@@ -138,7 +138,7 @@
   </div>
 </div>
 
-<script>
+ <script>
 const tabs = document.querySelectorAll('[role="tab"]');
 tabs.forEach(tab => {
   tab.addEventListener('click', (e) => {
@@ -155,7 +155,6 @@ tabs.forEach(tab => {
   });
 });  
 </script> 
-
 {% schema %}
 {
   "name": "t:sections.featured-collections.name",
