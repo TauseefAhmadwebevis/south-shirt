@@ -2648,7 +2648,7 @@ class ProductComplementary extends HTMLElement {
   }
 
   get container() {
-    return this.closest('product-recommendations');
+    return this.closest('product-recommendations') || this.closest('.product-recommendations');
   }
 
   get prevButton() {
@@ -6869,7 +6869,7 @@ class QuickView extends XModal {
       .then(responseText => {
         setTimeout(() => {
           const parsedHTML = new DOMParser().parseFromString(responseText, 'text/html');
-          const productElement = parsedHTML.querySelector(this.selector);
+          const productElement = parsedHTML.querySelector(`${this.selector}:not(:empty)`);
           this.setInnerHTML(drawerContent, productElement.innerHTML);
           theme.a11y.trapFocus(this, this.focusElement);
 

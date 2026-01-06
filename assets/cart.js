@@ -124,6 +124,67 @@ if (!customElements.get('cart-drawer')) {
   );
 }
 
+if(!customElements.get('cart-drawer-upsells')) {
+  customElements.define('cart-drawer-upsells',
+    class CartDrawerUpsells extends HTMLElement {
+      constructor() {
+        super();
+
+        this.cartDrawer = this.closest('cart-drawer');
+
+        // Wait to let flickity reinitialize
+        setTimeout(()=>{
+          this.init();
+        },400)
+      }
+
+      init() {
+        const flickityEl = this.querySelector('product-complementary');
+        if (!flickityEl) return;
+
+        const flickity = window.Flickity?.data(flickityEl);
+        if (!flickity) return;
+
+        let isResizing = false;
+        let resizeTimeout = null;
+
+        const safeResize = () => {
+          if (isResizing) return;
+
+          isResizing = true;
+
+          flickity.resize();
+
+          // Allow DOM to settle before allowing another resize
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(() => {
+            isResizing = false;
+          }, 100);
+        };
+
+        const observer = new MutationObserver((mutations) => {
+          // Only react to meaningful changes
+          for (const mutation of mutations) {
+            if (mutation.type === 'attributes' || mutation.type === 'childList') {
+              safeResize();
+              break;
+            }
+          }
+        });
+
+        observer.observe(this.cartDrawer, {
+          attributes: true,
+          childList: true,
+          subtree: true,
+        });
+
+        safeResize()
+      }
+
+    }
+  )
+}
+
 if (!customElements.get('cart-remove-button')) {
   customElements.define(
     'cart-remove-button',
